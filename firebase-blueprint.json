@@ -1,0 +1,271 @@
+{
+  "entities": {
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Public creator profile visible across USHA Feed, Reels, Live, and Discover.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the profile owner." },
+        "handle": { "type": "string", "description": "Unique creator handle starting with @." },
+        "displayName": { "type": "string", "description": "Creator display name." },
+        "bio": { "type": "string", "description": "Short creator biography." },
+        "avatarUrl": { "type": "string", "description": "Profile avatar URL or URI." },
+        "followersCount": { "type": "integer", "description": "Total follower count; >= 1000000 grants blue verification badge." },
+        "followingCount": { "type": "integer", "description": "Total following count." },
+        "postsCount": { "type": "integer", "description": "Total posts and reels count." },
+        "visibility": { "type": "string", "enum": ["PUBLIC"], "description": "Public profile visibility marker." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": ["userId", "handle", "displayName", "followersCount", "followingCount", "postsCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Owner-only PII record storing user email.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "createdAt", "updatedAt"]
+    },
+    "FollowingRecord": {
+      "title": "FollowingRecord",
+      "description": "Tracks a creator followed by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetUserId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "targetHandle": { "type": "string" },
+        "targetAvatarUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetUserId", "targetName", "targetHandle", "createdAt"]
+    },
+    "Post": {
+      "title": "Post",
+      "description": "A photo post, video post, or Reel published on USHA.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "authorFollowersCount": { "type": "integer" },
+        "mediaType": { "type": "string", "enum": ["PHOTO", "VIDEO", "REEL"] },
+        "caption": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "assetKey": { "type": "string" },
+        "category": { "type": "string" },
+        "durationLabel": { "type": "string" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "authorFollowersCount", "mediaType", "caption", "likesCount", "commentsCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "PostComment": {
+      "title": "PostComment",
+      "description": "A user comment on a Post or Reel.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "authorFollowersCount": { "type": "integer" },
+        "text": { "type": "string" },
+        "postVisibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "authorId", "authorName", "authorHandle", "authorFollowersCount", "text", "postVisibility", "createdAt"]
+    },
+    "PostLike": {
+      "title": "PostLike",
+      "description": "Tracks an individual user's like on a Post or Reel.",
+      "type": "object",
+      "properties": {
+        "postId": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["postId", "userId", "createdAt"]
+    },
+    "Story": {
+      "title": "Story",
+      "description": "A 24-hour ephemeral Story shared on USHA.",
+      "type": "object",
+      "properties": {
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorHandle": { "type": "string" },
+        "authorAvatarUrl": { "type": "string" },
+        "authorFollowersCount": { "type": "integer" },
+        "caption": { "type": "string" },
+        "mediaUri": { "type": "string" },
+        "assetKey": { "type": "string" },
+        "accentTheme": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "expiresAtEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "authorName", "authorHandle", "authorFollowersCount", "caption", "accentTheme", "visibility", "expiresAtEpochMs", "createdAt"]
+    },
+    "LiveRoom": {
+      "title": "LiveRoom",
+      "description": "A USHA Live broadcast room.",
+      "type": "object",
+      "properties": {
+        "hostId": { "type": "string" },
+        "hostName": { "type": "string" },
+        "hostHandle": { "type": "string" },
+        "hostAvatarUrl": { "type": "string" },
+        "hostFollowersCount": { "type": "integer" },
+        "title": { "type": "string" },
+        "topic": { "type": "string" },
+        "status": { "type": "string", "enum": ["LIVE", "ENDED"] },
+        "viewerCount": { "type": "integer" },
+        "visibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hostId", "hostName", "hostHandle", "hostFollowersCount", "title", "topic", "status", "viewerCount", "visibility", "createdAt", "updatedAt"]
+    },
+    "LiveChatMessage": {
+      "title": "LiveChatMessage",
+      "description": "Real-time audience comment inside a USHA Live room.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderHandle": { "type": "string" },
+        "text": { "type": "string" },
+        "roomVisibility": { "type": "string", "enum": ["PUBLIC"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "senderHandle", "text", "roomVisibility", "createdAt"]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct messaging conversation between two USHA users.",
+      "type": "object",
+      "properties": {
+        "memberUids": { "type": "array" },
+        "peerTitle": { "type": "string" },
+        "peerHandle": { "type": "string" },
+        "peerAvatarUrl": { "type": "string" },
+        "peerFollowersCount": { "type": "integer" },
+        "lastMessage": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["memberUids", "peerTitle", "peerHandle", "lastMessage", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message or call summary inside a direct chat thread.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "text": { "type": "string" },
+        "messageType": { "type": "string", "enum": ["TEXT", "CALL_LOG"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "senderId", "senderName", "memberUids", "text", "messageType", "createdAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "Voice or video call record between USHA users.",
+      "type": "object",
+      "properties": {
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "callType": { "type": "string", "enum": ["VOICE", "VIDEO"] },
+        "status": { "type": "string", "enum": ["RINGING", "ACTIVE", "ENDED"] },
+        "memberUids": { "type": "array" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "calleeId", "calleeName", "callType", "status", "memberUids", "durationSeconds", "createdAt", "updatedAt"]
+    },
+    "UshaAiMessage": {
+      "title": "UshaAiMessage",
+      "description": "User's private USHA AI conversation turn.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["USER", "MODEL"] },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "text", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Public creator profiles."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Private PII records scoped strictly to owner."
+    },
+    "/users/{userId}/following/{targetUserId}": {
+      "schema": { "$ref": "#/entities/FollowingRecord" },
+      "description": "Followed creators list scoped to owner."
+    },
+    "/users/{userId}/ai_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/UshaAiMessage" },
+      "description": "USHA AI assistant history scoped to owner."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/Post" },
+      "description": "Photo posts, video posts, and Reels."
+    },
+    "/posts/{postId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/PostComment" },
+      "description": "Comments on a post or Reel."
+    },
+    "/posts/{postId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/PostLike" },
+      "description": "Like records per user on a post or Reel."
+    },
+    "/stories/{storyId}": {
+      "schema": { "$ref": "#/entities/Story" },
+      "description": "24-hour Stories."
+    },
+    "/live_rooms/{roomId}": {
+      "schema": { "$ref": "#/entities/LiveRoom" },
+      "description": "USHA Live broadcast rooms."
+    },
+    "/live_rooms/{roomId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/LiveChatMessage" },
+      "description": "Live stream audience chat messages."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Direct messaging threads."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Direct messages."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "Voice and video call sessions."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "USHA",
+  "description": "USHA is a modern black and purple social media platform with Reels, 24-hour Stories, Live streaming, Creator Studio, messaging, and USHA AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

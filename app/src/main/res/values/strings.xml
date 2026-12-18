@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">USHA</string>
+    <string name="tagline">Connect, create, and share your world.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="nav_feed">Feed</string>
+    <string name="nav_reels">Reels</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_live">Live</string>
+    <string name="nav_connect">Chat &amp; AI</string>
+    <string name="nav_profile">Profile</string>
+    <string name="stories_title">24h Stories</string>
+    <string name="add_story">Your Story</string>
+    <string name="usha_ai_title">USHA AI</string>
+    <string name="usha_ai_subtitle">Smart creator &amp; social assistant</string>
+    <string name="usha_live_title">USHA Live</string>
+    <string name="creator_studio_title">Creator Studio</string>
+    <string name="verified_badge_desc">Verified Creator (1M+ followers)</string>
+    <string name="go_live">Go Live</string>
+    <string name="end_live">End Live</string>
+    <string name="voice_call">Voice Call</string>
+    <string name="video_call">Video Call</string>
+    <string name="empty_feed_title">Your USHA feed is ready</string>
+    <string name="empty_feed_subtitle">Open Creator Studio to share a photo, video, or Reel with the world.</string>
+</resources>
